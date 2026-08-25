@@ -1,0 +1,31 @@
+name: Build and Push Docker Image
+
+# Запускать автоматизацию при каждом пуше в ветку main
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. Скачиваем код репозитория на виртуальную машину Microsoft
+    - name: Check out repository code
+      uses: actions/checkout@v4
+
+    # 2. Авторизуемся в вашем аккаунте Docker Hub с помощью защищенных секретов
+    - name: Log in to Docker Hub
+      uses: docker/login-action@v3
+      with:
+        username: ${{ secrets.DOCKERHUB_USERNAME }}
+        password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+    # 3. Собираем Docker-образ из Dockerfile и отправляем его в ваш Docker Hub
+    - name: Build and push Docker image
+      uses: docker/build-push-action@v5
+      with:
+        context: .
+        push: true
+        # Указываем ваш логин на Docker Hub и желаемое имя репозитория образов
+        tags: xxxxx129/my-docker-app:latest
